@@ -1,8 +1,20 @@
-\documentclass[8pt,a4paper]{altacv}
+\documentclass[8pt,letterpaper]{altacv}
 
-\geometry{left=1cm,right=1cm,top=1cm,bottom=1cm,columnsep=1.2cm}
+\geometry{left=1.05cm,right=1.05cm,top=0.7cm,bottom=0.6cm,columnsep=1.2cm}
 \usepackage[T1]{fontenc}
 \usepackage[utf8]{inputenc}
+\input{glyphtounicode}
+\pdfgentounicode=1
+\pdfglyphtounicode{fi}{0066 0069}
+\pdfglyphtounicode{fl}{0066 006C}
+\pdfglyphtounicode{ff}{0066 0066}
+\pdfglyphtounicode{ffi}{0066 0066 0069}
+\pdfglyphtounicode{ffl}{0066 0066 006C}
+\pdfglyphtounicode{uniFB01}{0066 0069}
+\pdfglyphtounicode{uniFB02}{0066 006C}
+\pdfglyphtounicode{uniFB00}{0066 0066}
+\pdfglyphtounicode{uniFB03}{0066 0066 0069}
+\pdfglyphtounicode{uniFB04}{0066 0066 006C}
 \usepackage[default,scale=0.9]{lato}
 \usepackage[colorlinks=true,urlcolor=black]{hyperref}
 
@@ -15,35 +27,41 @@
 \colorlet{emphasis}{resumeheading}
 \colorlet{body}{resumebody}
 
-\setlist{leftmargin=*,labelsep=0.5em,nosep,itemsep=0pt,after=\vskip1.942pt}
+\newcommand{\resumebodysize}{\fontsize{9pt}{11.71pt}\selectfont}
+\setlist{leftmargin=*,labelsep=4.04pt,nosep,itemsep=0pt,topsep=0pt,partopsep=0pt}
 \renewcommand{\itemmarker}{\textbullet}
-\newcommand{\resumebodysize}{\fontsize{8pt}{9pt}\selectfont}
-\renewcommand{\divider}{\textcolor{body!30}{\hdashrule{\linewidth}{0.6pt}{0.285em}}\vspace{4.096pt}}
-\newcommand{\projectdivider}{\vskip-1.937pt\divider}
+\renewcommand{\divider}{%
+  \par\nointerlineskip\vspace{4.5pt}%
+  {\color{body!30}\hdashrule{\linewidth}{0.6pt}{0.285em}}\par\nointerlineskip\vspace{5.6pt}%
+}
+\newcommand{\projectdivider}{%
+  \par\nointerlineskip\vspace{3.8pt}%
+  {\color{body!30}\hdashrule{\linewidth}{0.6pt}{0.285em}}\par\nointerlineskip\vspace{4.8pt}%
+}
 
 \makeatletter
+\renewcommand{\printinfo}[2]{\mbox{\textcolor{accent}{\normalfont\pdfliteral page {/Span << /ActualText () >> BDC}#1\pdfliteral page {EMC}}\hspace{0.5em}#2\hspace{2em}}}
 \renewcommand{\makecvheader}{%
   \begingroup
     \raggedright\color{emphasis}%
-    {\Huge\bfseries\MakeUppercase{\@name}\par}
+    {\fontsize{17.28pt}{18pt}\selectfont\bfseries\MakeUppercase{\@name}\par}
     \vspace{4.3pt}
-    {\small\bfseries\@personalinfo\par}
+    {\fontsize{7pt}{8pt}\selectfont\bfseries\@personalinfo\par}
   \endgroup
 }
 \renewcommand{\cvsection}[2][]{%
-  \bigskip%
-  \vspace{3.686pt}%
+  \par\vspace{7.5pt}%
   \ifstrequal{#1}{}{}{\marginpar{\vspace*{\dimexpr1pt-\baselineskip}\raggedright\input{#1}}}%
-  {\color{heading}\large\bfseries\MakeUppercase{#2}}\\[-1ex]\vspace{1.489pt}%
-  {\color{heading}\rule{\linewidth}{2pt}\par}\medskip\vspace{1.179pt}
+  {\color{heading}\fontsize{10pt}{10.5pt}\selectfont\bfseries\MakeUppercase{#2}}\par\nointerlineskip\vspace{4.9pt}%
+  {\color{heading}\rule{\linewidth}{2pt}}\par\nointerlineskip\vspace{8.8pt}%
 }
 \renewcommand{\cvevent}[4]{%
-  {\fontsize{9pt}{9pt}\selectfont\color{black}\hspace*{-0.282pt}#1\par}
+  {\fontsize{9.25pt}{11pt}\selectfont\color{black}#1\par}%
   \ifstrequal{#2}{}{}{%
-    \vspace{2.144pt}
-    {\fontsize{9pt}{9pt}\selectfont\textbf{\color{accent}#2}\hspace{0.5em}\resumebodysize\faCalendar\hspace{0.5em}#3\par}%
+    \nointerlineskip\vspace{6.0pt}%
+    {\fontsize{9.25pt}{11pt}\selectfont\color{black}#2\ifstrequal{#3}{}{}{\hspace{0.5em}\resumebodysize #3}\par}%
   }%
-  \vspace{2.145pt}\resumebodysize
+  \nointerlineskip\ifstrequal{#2}{}{\vspace{2.9pt}}{\vspace{4.3pt}}\resumebodysize
 }
 \makeatother
 
@@ -51,120 +69,109 @@
 \name{Dhruv Saini}
 \tagline{}
 \personalinfo{%
-  \homepage{dhruvs.pages.dev}
+  \homepage{\href{https://dhruvs.pages.dev}{dhruvs.pages.dev}}
   \email{\href{mailto:dhruv9saini@gmail.com}{dhruv9saini@gmail.com}}
 }
 
 \begin{document}
 
 \makecvheader
-\vskip0.917pt
+\vspace{-1.5pt}
 \resumebodysize
 
 \cvsection{Experience}
-\vskip0.464pt
 
-\cvevent{\textcolor{black}{\textbf{A Sustainable Future}}}{\textnormal{CEO |}}{Oct 2023 - Present}{}
+\cvevent{\textbf{Dimension}}{Software Engineer Intern |}{Jun 2025 - Sept 2025}{}
 \begin{itemize}
-\item Built and scaled the \textbf{PCM}, an AI-powered mobile app predicting paper use, to \textbf{30,000 students} nationwide in over 150 schools
-\item Trained a symbolic regression model with \textbf{PySR} to predict paper consumption based on school demographics
-\item Leading \textbf{a team of 20} to develop a nonprofit website and iterating on AI model, now helping save 1.7M sheets of paper per year
-\item Received \textbf{\$30k} in grants supporting sustainability impact
+\item Built Stripe, Vercel, GitHub, and other bot integrations; refactored the UI to reduce load time by \textbf{70\%}
 \end{itemize}
 \divider
 
-\cvevent{\textcolor{black}{\textbf{West Virginia University: SG-REAL Lab}}}{\textnormal{GIS/Software Research Intern |}}{Jul 2025 - Present}{}
+\cvevent{\textbf{Arcanum (Arx Labs)}}{Head of Physical Engineering |}{Summer 2026 - Present}{}
 \begin{itemize}
-\item Created a 3D modeling and flood segmentation pipeline on any power grid to determine which nodes need most investment
+\item Developing engineering simulations in which AI models design, test, and learn from real-world electrical tasks
+\item Designing safeguards against \textbf{reward hacking} - exploiting scoring loopholes rather than completing engineering tasks
+\item Promoted from intern; \textbf{recruited 2 engineers} and now \textbf{managing} their design and validation work
 \end{itemize}
 \divider
 
-\cvevent{\textcolor{black}{\textbf{Dimension}}}{\textnormal{Software Engineer Intern |}}{Jun 2025 - Sept 2025}{}
+\cvevent{\textbf{A Sustainable Future}}{CEO |}{Oct 2023 - Present}{}
 \begin{itemize}
-\item Implemented webhooks to allow external companies to integrate with the enterprise collaboration platform
-\item Led the process to allow Stripe, Vercel, Github, and many other hosted bots in channels
-\item Revamped and modernized the UI, completing several refactors that culminated in a \textbf{70\%} reduction of load time
+\item Built \textbf{PCM}, a PySR paper-use predictor reaching \textbf{30,000 students} across 150+ schools; secured \textbf{\$10k} in grants
+\item Leading \textbf{a team of 20} improving school recommendations, saving 1.7M sheets of paper per year
 \end{itemize}
 \divider
 
-\cvevent{\textcolor{black}{\textbf{University of Washington}}}{\textnormal{Quantum Technical Writing Intern |}}{Aug 2024 – Sept 2024}{}
+\cvevent{\textbf{NASA Glenn High School Engineering Institute} | Selected Participant}{}{}{}
 \begin{itemize}
-\item Worked with Prof. Anantram to develop an editing workflow for his book \textit{Quantum Mechanics for Scientists and Engineers}
-\item Used Python and React to automatically compare textbook versions and allow students to easily select the best version of any paragraph
-\item Accelerated editing time by \textbf{15x}
+\item Designed and tested jet-noise, spacecraft-power, and lunar-rover prototypes
+\end{itemize}
+\divider
+
+\cvevent{\textbf{West Virginia University: SG-REAL Lab}}{GIS/Software Research Intern |}{Jul 2025 - Present}{}
+\begin{itemize}
+\item Developing 3D flood-mapping tools to identify vulnerable power-grid nodes and prioritize protection investments
+\end{itemize}
+\divider
+
+\cvevent{\textbf{Model Evaluation \& Threat Research (METR)}}{Research Intern |}{Spring 2025}{}
+\begin{itemize}
+\item Measured how long AI reliably handles multi-step software, ML, cybersecurity, and research tasks (METR Time Horizons)
+\end{itemize}
+\divider
+
+\cvevent{\textbf{University of Washington}}{Quantum Technical Writing Intern |}{Aug 2024 - Sept 2024}{}
+\begin{itemize}
+\item Built Python/React tools to compare revisions of Prof.\ Anantram's \textit{Quantum Mechanics for Scientists and Engineers}, speeding edits \textbf{15x}
+\end{itemize}
+\divider
+
+\cvevent{\textbf{New Energy Technology / AEM Movement}}{Energy Manager |}{Summer 2026}{}
+\begin{itemize}
+\item Helped Washington businesses benchmark and reduce building energy use, saving over \textbf{600 tons of CO\textsubscript{2} per year}
 \end{itemize}
 
-\vskip-4.265pt
 \cvsection{Projects}
-\vskip-1.479pt
 
-\cvevent{\textcolor{black}{\textbf{CAD-bench: Benchmarking Language Models on Functional CAD Generation}}}{}{}{}
+\cvevent{\textbf{EDA Bench: An Execution-Based Benchmark for Language Model Agents on Functional PCB Construction}}{}{}{}
 \begin{itemize}
-\item Built a benchmark for CAD generation that evaluates whether parts satisfy functional requirements, not just renderability or visual similarity
-\item Executed rigid-body simulations for complex mechanisms such as gearboxes to verify that generated CAD parts function as intended
-\item Accepted to the ICML AIWILD and FAGEN workshops; currently under review at NeurIPS, with code available \href{https://github.com/cad-bench/cad-bench}{here} and paper available \href{https://github.com/CAD-bench/cad-bench/blob/main/paper/main.pdf}{here}
+\item Built a benchmark exposing AI-designed circuit boards that look valid but fail in real circuits
+\item Combined KiCad, circuit simulation, and real-world I/O tests to catch electrical faults before manufacturing
+\item \textbf{Accepted to the ICML FAGEN workshop and NeurIPS AI for Chip Design Workshop}; code available \href{https://github.com/eda-bench/eda-bench}{here} and paper available \href{https://github.com/eda-bench/eda-bench/blob/master/paper/main.pdf}{here}
 \end{itemize}
 \projectdivider
 
-\cvevent{\textcolor{black}{\textbf{EDA Bench: An Execution-Based Benchmark for Language Model Agents on Functional PCB Construction}}}{}{}{}
+\cvevent{\textbf{CAD-bench: Benchmarking Language Models on Functional CAD Generation}}{}{}{}
 \begin{itemize}
-\item Built a benchmark for PCB generation that evaluates electrical behavior, not just whether generated boards build successfully
-\item Integrated KiCad, routed-connectivity extraction, ERC/DRC checks, ngspice simulation, and external I/O specifications to verify circuit functionality
-\item Accepted to the ICML FAGEN workshop; currently under review at NeurIPS, with code available \href{https://github.com/eda-bench/eda-bench}{here} and paper available \href{https://github.com/eda-bench/eda-bench/blob/master/paper/main.pdf}{here}
+\item Built a benchmark testing whether AI-generated mechanical parts actually work, not just look correct
+\item Ran physics simulations of gearboxes to uncover mechanical failures that visual AI evaluations miss
+\item \textbf{Accepted to the ICML AIWILD workshop}; code available \href{https://github.com/cad-bench/cad-bench}{here} and paper available \href{https://github.com/CAD-bench/cad-bench/blob/main/paper/main.pdf}{here}
 \end{itemize}
 \projectdivider
 
-\cvevent{\textcolor{black}{\textbf{ThinkSwitch: Iterative LoRA training and Weight Interpolation for Low-Compute Improvement on Specific-Purpose Reasoning Tasks}}}{}{}{}
+\cvevent{\textbf{ThinkSwitch: Iterative LoRA training and Weight Interpolation for Low-Compute Improvement on Specific-Purpose Reasoning Tasks}}{}{}{}
 \begin{itemize}
-\item Applied weight interpolation and LoRA to iterative distillation and amplification to greatly improve Qwen3-4B AIME score with only \$3 in compute
-\item Awarded 1\textsuperscript{st} place at the Washington State Science and Engineering Fair, preprint available \href{https://arxiv.org/abs/2606.01080}{here}
-\end{itemize}
-\divider
-
-\cvevent{\textcolor{black}{\textbf{Muon Browser}} \textnormal{| \textit{Typescript, Electron}}}{}{}{}
-\begin{itemize}
-\item Created a web browser that allows the user to open and browse pages and notes on an infinite canvas
-\item Available to download and use \href{http://github.com/oof-baroomf/muon}{here}
-\end{itemize}
-\divider
-
-\cvevent{\textcolor{black}{\textbf{Residual Controllers: Steering Thinking Modes in Open Language Models}}}{}{}{}
-\begin{itemize}
-\item Built fixed residual-stream controllers that steer open language models between thinking and direct-answer response modes
-\item On AIME 2026, a one-step controller entered thinking mode on all 30 problems and scored 16/30, versus 1/30 with thinking off and 2/30 with random control; paper \href{https://cdn.jsdelivr.net/gh/dhruv9saini/residual-controllers@master/paper/main.pdf}{here}
+\item Used two low-cost methods (small trainable additions and blended model weights) to improve Qwen3-4B on AIME with only \$3 in compute
+\item \textbf{Awarded 1\textsuperscript{st} place at the Washington State Science and Engineering Fair}, preprint available \href{https://arxiv.org/abs/2606.01080}{here}
 \end{itemize}
 
-\vskip-4.273pt
 \cvsection{Awards and Honors}
-\vskip0.464pt
+\vspace{2pt}
 
-\cvevent{\textcolor{black}{\textbf{National Science Bowl}}}{\textnormal{Team Captain |}}{2021-Present}{}
 \begin{itemize}
-\item Founded Bellevue High School’s first science bowl team, winning 1\textsuperscript{st} place at the nationwide virtual competition
-\item Won a fully-funded trip to Washington D.C. for the National Finals
-\end{itemize}
-\divider
-
-\cvevent{\textcolor{black}{\textbf{USAAIO}}}{\textnormal{Competition |}}{2024-Present}{}
-\begin{itemize}
-\item National Finalist, Bronze Medal
-\item Competition covered AI theory and programming in machine learning, deep learning, transformers, natural language processing, computer vision, and generative AI
-\end{itemize}
-\divider
-
-\cvevent{\textcolor{black}{\textbf{ARC - The American Rocketry Challenge}}}{\textnormal{Team Captain |}}{2025}{}
-\begin{itemize}
-\item Captained a team of five to build a model rocket following specific criteria, qualified for National Finals twice
+\item \textbf{National Science Bowl} (Team Captain) - Founded school's first team; \textbf{won Nationwide Virtuals} and \textbf{qualified for Nationals}
+\item \textbf{USA AI Olympiad (USAAIO)} - National Finalist, \textbf{Bronze Medal}; tested on AI theory, programming, and machine learning
+\item \textbf{American Rocketry Challenge} (Team Captain) - Led five-person team; \textbf{qualified for Nationals twice}
+\item \textbf{Earth Prize North America Winner} and \textbf{Shane McConkey EcoChallenge 1\textsuperscript{st} Place} for A Sustainable Future
+\item \textbf{National Merit Semifinalist}; \textbf{AP Scholar with Distinction}
 \end{itemize}
 
-\vskip-3.343pt
 \cvsection{Education}
-\vskip-1.479pt
 
-\cvevent{\textcolor{black}{\textbf{Bellevue High School}}}{}{}{}
+\cvevent{\textbf{Massachusetts Institute of Technology}}{Cambridge, MA |}{2027 - 2031}{}
 \begin{itemize}
-\item 36 ACT, 100+ hours of community service, DECA ICDC finalist
-\item President of Programming Club, coach at Tyee MS and Odle MS programming clubs
+\item Prior: Bellevue High School (2023 - 2027) - \textbf{36 ACT}; 19+ AP courses; DECA ICDC Top-20 finalist; Programming Club President, mentoring \textbf{200+ students}
+\item Coursework (Bellevue College Running Start) - CS 211 (Computer Science II), CS 212 (C++ Data Structures), SEC 450 (Cybersecurity)
 \end{itemize}
 
 \end{document}

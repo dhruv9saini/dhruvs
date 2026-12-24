@@ -21,9 +21,9 @@ domain, not a preview or alternate host.
 
 ## Resume PDFs
 
+- `dhruv_resume.tex` is the editable LaTeX source for the homepage's `dhruv_resume.pdf`.
 - `resume.tex` is the reconstructed editable source for the older canonical
   `resume.pdf`.
-- The homepage links to `dhruv_resume.pdf`. Edit that PDF directly and verify the rendered page and extracted text. The historical `dhruv_resume.tex` omits newer content and the text extraction repairs.
 - `edu_resume.tex` is the editable source for `edu_resume.pdf`.
 - `altacv.cls` is a vendored historical AltaCV v1.1.5 class. It preserves the
   legacy FontAwesome and Lato-based design used by the canonical original PDF.
@@ -32,7 +32,7 @@ domain, not a preview or alternate host.
 - The standard resume removes the HAB Camp entry and adds Residual Controllers.
 - The education resume uses general-reader project language, includes NASA Glenn
   HSEI, and does not include Muon Browser.
-- Build the two alternate PDFs with:
+- Build the resume PDFs with:
 
   ```sh
   nix-shell --pure -p 'texliveSmall.withPackages (ps: with ps; [ fontawesome lato fontaxes mweights xkeyval dashrule ifmtarg tcolorbox tikzfill enumitem ragged2e etoolbox changepage pgf xcolor biblatex multirow tools ])' gnumake --run 'make resumes'
